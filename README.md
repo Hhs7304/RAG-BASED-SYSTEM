@@ -1,4 +1,4 @@
-# Document AI — Internship Project 2
+# Document AI
 A Django RAG MVP: upload PDF/TXT, extract text, chunk with LangChain, embed and retrieve with persistent ChromaDB, generate grounded answers via an OpenAI-compatible API, and persist questions and retrieved evidence in SQLite.
 
 ## Windows PowerShell setup (Python 3.11 recommended)
