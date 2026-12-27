@@ -48,10 +48,12 @@ def chat(request, pk):
     if request.method == 'POST' and form.is_valid():
         question = form.cleaned_data['question']
         try:
-            answer, sources = answer_question(document, question)
+            history = list(document.messages.order_by('-created')[:3])[::-1]
+            answer, sources = answer_question(document, question, history)
             Message.objects.create(document=document, question=question, answer=answer, sources=sources)
             return redirect('chat', pk=pk)
         except Exception:
             logger.exception('Answer generation failed for document %s', pk)
             messages.error(request, 'Could not generate an answer. Check API settings and server logs.')
     return render(request, 'chat.html', {'document': document, 'history': document.messages.order_by('created'), 'form': form})
+

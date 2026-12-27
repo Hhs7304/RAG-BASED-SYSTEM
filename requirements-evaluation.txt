@@ -1,0 +1,2 @@
+# Optional, for evaluate_rag --embedding-model
+sentence-transformers>=3,<6
